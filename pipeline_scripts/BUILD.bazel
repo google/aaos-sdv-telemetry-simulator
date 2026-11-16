@@ -12,6 +12,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+load("@rules_shell//shell:sh_test.bzl", "sh_test")
 load("@rules_shellcheck//:def.bzl", "shellcheck_test")
 
 shellcheck_test(
@@ -21,4 +22,11 @@ shellcheck_test(
     format = "gcc",
     severity = "style",
     tags = ["lint"],
+)
+
+sh_test(
+    name = "web_deploy_test",
+    size = "small",
+    srcs = ["web_deploy_test.sh"],
+    data = ["web_deploy.sh"],
 )
