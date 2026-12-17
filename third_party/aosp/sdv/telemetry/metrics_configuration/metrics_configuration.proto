@@ -325,8 +325,8 @@ message DataSource {
   // Identifies an SDV Comms PubSub (Data Tunnel) publisher.
   message SdvPubSub {
     // Required.
-    // The SDV service unit type (e.g., "com.sdv.telemetry.sample.TireSensorsReader#TirePressure").
-    optional string unit_type = 1;
+    // The fully qualified SDV PubSub message type (e.g., "com.sdv.telemetry.sample.TirePressure").
+    optional string message = 1;
 
     // Required.
     // The PubSub topic name.
@@ -336,8 +336,8 @@ message DataSource {
   // Identifies an SDV Comms RPC server.
   message SdvRpc {
     // Required.
-    // The SDV service unit type.
-    optional string unit_type = 1;
+    // The fully qualified SDV RPC service name (e.g., "com.sdv.telemetry.sample.TireStatus").
+    optional string service = 1;
 
     // Required.
     // The RPC channel name.
